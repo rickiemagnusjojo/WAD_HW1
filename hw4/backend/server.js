@@ -9,7 +9,17 @@ app.use(cors());
 
 app.use(express.json());
 
-
+app.get('/posts', async(req, res) => {
+    try {
+        console.log("get posts request has arrived");
+        const posts = await pool.query(
+            "SELECT * FROM posttable"
+        );
+        res.json(posts.rows);
+    } catch (err) {
+        console.error(err.message);
+    }
+});
 
 app.listen(port, () => {
     console.log("Server is listening to port " + port)
