@@ -15,4 +15,10 @@ export default {
 </script>
 
 <style>
+article {
+  background-color: #d8d8d8;
+  border-radius: 5px;
+  padding: 10px;
+  max-width: 100%;
+}
 </style>

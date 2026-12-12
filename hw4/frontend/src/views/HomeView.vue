@@ -1,9 +1,13 @@
 <template>
+  <HeaderComponent/>
   <div class="home">
-    <HeaderComponent/>
-    <PostComponent v-for="post in postList" :post="post" />
-    <FooterComponent/>
+    <div class="sidebar"></div>
+    <div class="posts">
+      <PostComponent v-for="post in postList" :post="post" />
+    </div>
+    <div class="sidebar"></div>
   </div>
+  <FooterComponent/>
 </template>
 
 <script>
@@ -37,3 +41,35 @@ export default {
   }
 }
 </script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+  font-family: "Consolas", monospace;
+  margin: 0;
+}
+
+.home {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.sidebar {
+  background-color: lightblue;
+  border-radius: 5px;
+  width: 10%;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+</style>
