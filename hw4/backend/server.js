@@ -21,6 +21,19 @@ app.get('/posts', async(req, res) => {
     }
 });
 
+app.get('/post/:id', async(req, res) => {
+    try {
+        console.log("get a post with route parameter  request has arrived");
+        const { id } = req.params;
+        const posts = await pool.query(
+            "SELECT * FROM posttable WHERE id = $1", [id]
+        );
+        res.json(posts.rows[0]);        
+    } catch (err) {
+        console.error(err.message);
+    }
+}); 
+
 app.listen(port, () => {
     console.log("Server is listening to port " + port)
 });

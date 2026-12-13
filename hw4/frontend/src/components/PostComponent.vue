@@ -1,8 +1,10 @@
 <template>
+    <a :href="'/post/' + post.id">
     <article>
         <p>{{ post.date }}</p>
         <p>{{ post.body }}</p>
     </article>
+    </a>
 </template>
 
 <script>
