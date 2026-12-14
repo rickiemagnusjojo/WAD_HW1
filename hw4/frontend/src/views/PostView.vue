@@ -1,14 +1,18 @@
 <template>
   <HeaderComponent/>
-    <div id="form">
+  <div class="center">
+  <div class="post">
+    <div class="form">
       <h3>A Post</h3>
       <label for="body">Body: </label>
       <input name="body" type="text" id="body" required v-model="post.body" />
     </div>
-    <div>
+    <div class="buttons">
       <button @click="updatePost" class="updatePost">Update Post</button>
       <button @click="deletePost" class="deletePost">Delete Post</button>
     </div>
+  </div>
+  </div>
   <FooterComponent/>
 </template>
 
@@ -73,3 +77,31 @@ export default {
   },
 };
 </script>
+
+<style>
+
+.post {
+  display: flex;
+  flex-direction: column;
+  margin: 1em;
+  padding: 1em;
+  background-color: #d8d8d8;
+  border-radius: 5px;
+}
+
+.form {
+  margin-bottom: 1em;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+}
+
+.center {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+</style>

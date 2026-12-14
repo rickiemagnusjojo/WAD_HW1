@@ -3,10 +3,12 @@
   <div class="home">
     <div class="sidebar"></div>
     <div class="posts">
+      <div class="buttons">
+        <button @click='addPost'>Add post</button>
+        <button @click='deleteAll'>Delete all posts</button>
+      </div>
       <PostComponent v-for="post in postList" :post="post" />
     </div>
-    <button @click='addPost'>Add post</button>
-    <button @click='deleteAll'>Delete all posts</button>
     <div class="sidebar"></div>
   </div>
   <FooterComponent/>
@@ -85,6 +87,12 @@ body {
   background-color: lightblue;
   border-radius: 5px;
   width: 10%;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
 }
 
 .posts {

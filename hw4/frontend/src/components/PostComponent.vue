@@ -23,4 +23,14 @@ article {
   padding: 10px;
   max-width: 100%;
 }
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+article:hover {
+    background-color: #d0d0d0;
+}
+
 </style>
