@@ -30,7 +30,7 @@ export default {
       var data = {
         body: this.post.body,
       };
-      fetch("http://localhost:3000/post", {
+      fetch("http://localhost:3000/posts", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
