@@ -5,7 +5,7 @@
     <div class="posts">
       <PostComponent v-for="post in postList" :post="post" />
     </div>
-    <router-link to='/addpost'>Add post</router-link>
+    <button @click='addPost'>Add post</button>
     <button @click='deleteAll'>Delete all posts</button>
     <div class="sidebar"></div>
   </div>
@@ -29,6 +29,9 @@ export default {
     }
   },
   methods: {
+    addPost() {
+      this.$router.push("/addpost");
+    },
     deleteAll() {
       fetch("http://localhost:3000/posts", {
         method: "DELETE"
