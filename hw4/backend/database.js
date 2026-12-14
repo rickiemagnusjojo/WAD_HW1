@@ -22,7 +22,7 @@ const createTblQuery = `
     CREATE TABLE IF NOT EXISTS "posttable" (
 	    "id" SERIAL PRIMARY KEY,         
 	    "body" VARCHAR(200) NOT NULL,
-        "date" DATE NOT NULL
+        "date" DATE DEFAULT CURRENT_DATE
     );`;
 
 execute(createTblQuery).then(result => {
