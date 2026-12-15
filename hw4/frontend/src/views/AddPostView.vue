@@ -37,10 +37,14 @@ export default {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify(data),
       })
       .then((response) => {
-        console.log(response.data);
+        if (response.status === 401) {
+          this.$router.push("/login");
+          return;
+        }
         this.$router.push("/");
       })
       .catch((e) => {

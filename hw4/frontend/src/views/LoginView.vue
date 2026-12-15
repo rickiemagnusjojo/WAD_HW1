@@ -28,6 +28,8 @@
                     />
                 </div>
 
+                <p v-if="errorMessage" class="login-error">{{ errorMessage }}</p>
+
                 <div class="login-buttons">
                     <button type="submit">Login</button>
                     <span>Or</span>
@@ -60,14 +62,32 @@ export default {
     data() {
         return {
             email: "",
-            password: ""
+            password: "",
+            errorMessage: ""
         };
     },
 
     methods: {
         login() {
-            // Login authentication will be implemented here.
-            this.$router.push({ name: 'home' });
+            fetch("http://localhost:3000/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include", // so the browser stores the jwt cookie
+                body: JSON.stringify({ email: this.email, password: this.password }),
+            })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    this.errorMessage = data.error || "Login failed";
+                    return;
+                }
+                this.errorMessage = "";
+                this.$router.push({ name: 'home' });
+            })
+            .catch((e) => {
+                console.log(e);
+                this.errorMessage = "Could not reach the server";
+            });
         }
     }
 }
@@ -135,6 +155,12 @@ input::placeholder {
 
 .login-buttons button:hover {
     color: #DDDDDD;
+}
+
+.login-error {
+    color: red;
+    font-size: 13px;
+    margin: 0;
 }
 
 .loginPage-container {

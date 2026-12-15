@@ -100,7 +100,25 @@ export default {
             }
 
             this.errorMessage = "";
-            this.$router.push({ name: 'home' });
+
+            fetch("http://localhost:3000/auth/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include", // so the browser stores the jwt cookie
+                body: JSON.stringify({ email: this.email, password: this.password }),
+            })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    this.errorMessage = data.error || "Signup failed";
+                    return;
+                }
+                this.$router.push({ name: 'home' });
+            })
+            .catch((e) => {
+                console.log(e);
+                this.errorMessage = "Could not reach the server";
+            });
         }
     }
 }

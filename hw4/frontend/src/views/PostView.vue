@@ -37,7 +37,9 @@ export default {
   },
   methods: {
     fetchAPost(id) {
-      fetch(`http://localhost:3000/posts/${id}`)
+      fetch(`http://localhost:3000/posts/${id}`, {
+        credentials: "include",
+      })
         .then((response) => response.json())
         .then((data) => (this.post = data))
         .catch((err) => console.log(err.message));
@@ -48,10 +50,10 @@ export default {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify(this.post),
       })
-        .then((response) => {
-          console.log(response.data);
+        .then(() => {
           this.$router.push("/");
         })
         .catch((e) => {
@@ -62,9 +64,9 @@ export default {
       fetch(`http://localhost:3000/posts/${this.post.id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
       })
-        .then((response) => {
-          console.log(response.data);
+        .then(() => {
           this.$router.push("/");
         })
         .catch((e) => {
